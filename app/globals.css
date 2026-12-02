@@ -1,0 +1,784 @@
+:root {
+  --forest: #203429;
+  --forest-deep: #16251d;
+  --olive: #697844;
+  --bronze: #8b6b45;
+  --gold: #c8ab78;
+  --sand: #e8deca;
+  --cream: #f2eee3;
+  --paper: #f8f5ed;
+  --ink: #263129;
+  --muted: #5b6056;
+  --line: #c9bda7;
+  --on-dark: #f7f1e5;
+  --header-h: 84px;
+  --footer-actual: 100px;
+  --section-gap: 5px;
+  --gutter: clamp(18px, 4vw, 56px);
+  --section-pad: clamp(30px, 5svh, 56px);
+  --h1: clamp(48px, 6.2vw, 88px);
+  --h2: clamp(34px, 3.5vw, 48px);
+  --h3: clamp(21px, 2vw, 27px);
+  --body: clamp(16px, 1.2vw, 18px);
+  --small: 14px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --z-header: 20;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + var(--section-gap)); }
+body {
+  margin: 0;
+  background: var(--forest-deep);
+  color: var(--ink);
+  font-family: var(--font-cinzel), Georgia, serif;
+  font-size: var(--body);
+  font-weight: 400;
+  font-synthesis: none;
+  line-height: 1.6;
+}
+body, button, input, select, textarea { font-family: var(--font-cinzel), Georgia, serif; }
+button, input, select, textarea { font-size: 16px; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button, a { touch-action: manipulation; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+picture { display: block; width: 100%; height: 100%; }
+picture img { width: 100%; height: 100%; object-fit: cover; }
+h1, h2, h3, p, figure, blockquote, dl, dd { margin: 0; }
+h1, h2, h3 { font-weight: 500; line-height: 1.14; text-wrap: balance; }
+p { text-wrap: pretty; }
+ul { margin: 0; padding: 0; }
+button { color: inherit; }
+button:not(:disabled), select { cursor: pointer; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+::selection { background: var(--gold); color: var(--forest-deep); }
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 50;
+  padding: 12px 18px;
+  background: var(--paper);
+  color: var(--forest);
+  transform: translateY(-150%);
+}
+.skip-link:focus { transform: translateY(0); }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: var(--bronze);
+  color: var(--on-dark);
+  transition: transform .35s var(--ease);
+}
+.site-header.is-hidden { transform: translateY(-100%); }
+.header-main {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-inline: var(--gutter);
+}
+.header-logo { flex: 0 0 auto; display: flex; align-items: center; }
+.header-logo img { width: 126px; height: 64px; object-fit: contain; }
+.desktop-nav { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 2.1vw, 34px); margin-left: auto; }
+.desktop-nav a { position: relative; padding-block: 14px; font-size: 15px; line-height: 1.2; }
+.desktop-nav a::after, .footer-main nav a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 7px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s var(--ease);
+}
+.desktop-nav a:hover::after, .desktop-nav a.is-active::after, .footer-main nav a:hover::after { transform: scaleX(1); }
+.header-reserve {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  border: 1px solid var(--on-dark);
+  border-radius: 999px;
+  font-size: 15px;
+  transition: background-color .25s, color .25s, transform .25s;
+}
+.header-reserve:hover { background: var(--on-dark); color: var(--forest-deep); transform: translateY(-2px); }
+.header-reserve:active, .button:active { transform: translateY(1px); }
+.menu-toggle, .mobile-nav { display: none; }
+
+.hero {
+  position: relative;
+  height: calc(100svh - var(--header-h));
+  min-height: 540px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--forest-deep);
+  color: var(--on-dark);
+}
+.hero-media, .hero-shade { position: absolute; inset: 0; }
+.hero-media { z-index: -2; transform: translateZ(0); }
+.hero-media picture, .hero-media img { width: 100%; height: 100%; }
+.hero-media img { object-position: 58% center; backface-visibility: hidden; }
+.hero-shade {
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(15, 28, 20, .82) 0%, rgba(15, 28, 20, .57) 36%, rgba(15, 28, 20, .08) 72%);
+}
+.hero-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: var(--section-pad) var(--gutter) 110px;
+}
+.hero h1 { font-size: var(--h1); line-height: .98; letter-spacing: -.025em; }
+.hero-mask { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.hero-mask > span { display: block; }
+.hero-content > p { max-width: 36em; margin-top: 22px; font-size: 18px; line-height: 1.6; }
+.hero-actions { display: flex; gap: 5px; margin-top: 26px; }
+.button {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 12px 24px;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.2;
+  text-align: center;
+  transition: transform .25s var(--ease), background-color .25s, color .25s, border-color .25s;
+}
+.button:hover { transform: translateY(-3px); }
+.button-light { background: var(--sand); color: var(--forest-deep); }
+.button-light:hover { background: var(--paper); }
+.button-outline { border-color: #f7f1e599; color: var(--on-dark); background: rgba(22, 37, 29, .12); }
+.button-outline:hover { background: var(--on-dark); color: var(--forest-deep); }
+.button-dark { background: var(--forest); color: var(--on-dark); }
+.button-dark:hover { background: var(--olive); }
+.hero-facts {
+  position: absolute;
+  inset: auto var(--gutter) 26px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  list-style: none;
+  border-top: 1px solid #f7f1e54d;
+  padding-top: 16px;
+  font-size: var(--small);
+}
+.hero-facts li:nth-child(2) { text-align: center; }
+.hero-facts li:last-child { text-align: right; }
+
+.section { margin-top: var(--section-gap); scroll-margin-top: calc(var(--header-h) + var(--section-gap)); }
+#resort { margin-top: 0; }
+.fit-section { min-height: calc(100svh - var(--header-h) - var(--section-gap)); display: flex; align-items: center; }
+.section-shell { width: 100%; max-width: 1600px; margin-inline: auto; padding: var(--section-pad) var(--gutter); }
+.section-cream { background: var(--cream); }
+.section-paper { background: var(--paper); }
+.section-sand { background: var(--sand); }
+.section-forest { background: var(--forest); color: var(--on-dark); }
+.split-heading { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); gap: 32px; align-items: end; margin-bottom: clamp(24px, 4svh, 42px); }
+.split-heading h2 { font-size: var(--h2); max-width: 16em; }
+.split-heading > p { max-width: 42em; color: var(--muted); }
+.section-forest .split-heading > p { color: #d7d5c9; }
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  width: fit-content;
+  border-bottom: 1px solid currentColor;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color .25s, transform .25s var(--ease);
+}
+.text-link:hover { color: var(--olive); transform: translateX(4px); }
+.section-forest .text-link:hover { color: var(--gold); }
+.leaf-frame { border-radius: 58% 4px 58% 4px; overflow: hidden; isolation: isolate; }
+.oval-frame { border-radius: 50%; overflow: hidden; isolation: isolate; }
+
+.resort-layout { display: grid; grid-template-columns: 1.25fr .75fr; gap: clamp(30px, 5vw, 70px); align-items: stretch; }
+.resort-collage { position: relative; min-height: 410px; }
+.resort-main-image { height: 100%; border: 1px solid var(--gold); }
+.resort-main-image img { transition: transform .8s var(--ease); }
+.resort-main-image:hover img { transform: scale(1.03); }
+.resort-inset { position: absolute; width: 28%; aspect-ratio: 1; right: -24px; bottom: -18px; border: 6px solid var(--cream); }
+.resort-notes { display: flex; flex-direction: column; justify-content: center; }
+.resort-notes article { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.resort-notes article:first-child { padding-top: 0; }
+.resort-notes h3 { font-size: 22px; margin-bottom: 5px; }
+.resort-notes p { color: var(--muted); font-size: 16px; }
+.resort-notes .text-link { margin-top: 18px; }
+
+.villa-showcase { display: grid; grid-template-columns: minmax(150px, .52fr) minmax(0, 1.5fr) minmax(250px, .8fr); min-height: 440px; background: var(--paper); }
+.villa-tabs { display: flex; flex-direction: column; padding: 16px; background: var(--forest); color: var(--on-dark); }
+.villa-tabs button {
+  flex: 1;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 0;
+  border-bottom: 1px solid #f7f1e52b;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font-size: 15px;
+  transition: background-color .25s, padding-left .25s var(--ease);
+}
+.villa-tabs button:last-child { border-bottom: 0; }
+.villa-tabs button:hover { background: #ffffff0d; padding-left: 20px; }
+.villa-tabs button.is-active { background: var(--olive); }
+.villa-visual { display: grid; min-width: 0; min-height: 440px; overflow: hidden; isolation: isolate; }
+.villa-slide { grid-area: 1 / 1; opacity: 0; transition: opacity .45s var(--ease); pointer-events: none; }
+.villa-slide.is-active { opacity: 1; pointer-events: auto; }
+.villa-slide picture, .villa-slide img { width: 100%; height: 100%; }
+.villa-details { padding: clamp(22px, 3vw, 38px); display: flex; flex-direction: column; justify-content: center; }
+.villa-details h3 { font-size: var(--h3); }
+.villa-details > p { margin-top: 16px; color: var(--muted); font-size: 16px; }
+.villa-details dl { margin-block: 20px; }
+.villa-details dl > div { display: grid; grid-template-columns: .85fr 1.15fr; gap: 12px; padding-block: 10px; border-top: 1px solid var(--line); font-size: 14px; }
+.villa-details dt { color: var(--muted); }
+.villa-details dd { text-align: right; }
+
+.retreat-explorer { min-width: 0; }
+.rail-controls { display: flex; justify-content: flex-end; gap: 5px; margin-bottom: 12px; }
+.rail-controls button {
+  min-width: 94px;
+  min-height: 44px;
+  border: 1px solid #f7f1e55c;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--on-dark);
+  font-size: 14px;
+  transition: background-color .25s, color .25s;
+}
+.rail-controls button:hover { background: var(--sand); color: var(--forest); }
+.retreat-rail {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: inline mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) transparent;
+  padding-bottom: 10px;
+}
+.retreat-card { flex: 0 0 clamp(280px, 28vw, 380px); scroll-snap-align: start; background: var(--cream); color: var(--ink); }
+.retreat-photo { height: clamp(190px, 29svh, 270px); overflow: hidden; }
+.retreat-photo img { transition: transform .65s var(--ease); }
+.retreat-card:hover .retreat-photo img { transform: scale(1.03); }
+.retreat-copy { padding: 20px; }
+.retreat-copy h3 { font-size: 21px; min-height: 2.5em; }
+.retreat-copy p { margin-top: 10px; color: var(--muted); font-size: 15px; min-height: 4.8em; }
+.retreat-copy .text-link { margin-top: 10px; }
+
+.experience-shell { display: grid; grid-template-columns: minmax(240px, .68fr) minmax(0, 1.32fr); gap: clamp(28px, 4vw, 60px); align-items: stretch; }
+.experience-intro { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+.experience-intro h2 { font-size: var(--h2); margin-bottom: 18px; }
+.experience-intro p { color: var(--muted); }
+.experience-intro-photo { min-height: 210px; flex: 1; border: 1px solid var(--gold); }
+.experience-mosaic { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.experience-item { min-width: 0; background: var(--cream); }
+.experience-item:nth-child(1), .experience-item:nth-child(4) { border-radius: 0 42% 0 0; overflow: hidden; }
+.experience-item:nth-child(2), .experience-item:nth-child(3) { border-radius: 42% 0 0 0; overflow: hidden; }
+.experience-photo { height: clamp(135px, 21svh, 210px); overflow: hidden; }
+.experience-photo img { transition: transform .65s var(--ease); }
+.experience-item:hover img { transform: scale(1.03); }
+.experience-item > div:last-child { padding: 14px 18px 16px; }
+.experience-item h3 { font-size: 20px; }
+.experience-item p { margin-top: 5px; color: var(--muted); font-size: 14px; }
+
+.dining-layout { display: grid; grid-template-columns: 1.3fr .7fr; gap: 5px; min-height: 430px; }
+.dining-main-photo { min-height: 430px; overflow: hidden; }
+.dining-main-photo img { transition: transform .8s var(--ease); }
+.dining-main-photo:hover img { transform: scale(1.03); }
+.dining-details { background: var(--paper); padding: clamp(20px, 2.6vw, 34px); display: flex; flex-direction: column; }
+.dining-details article { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+.dining-details h3 { font-size: 22px; margin-bottom: 5px; }
+.dining-details p { color: var(--muted); font-size: 15px; }
+.dining-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; flex: 1; min-height: 140px; }
+.dining-pair > div { min-height: 140px; overflow: hidden; }
+
+.wedding-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
+.wedding-copy h2 { font-size: var(--h2); }
+.wedding-copy p { color: #d7d5c9; margin-top: 18px; max-width: 38em; }
+.wedding-copy .button { margin-top: 26px; }
+.wedding-collage { position: relative; min-height: 460px; }
+.wedding-main { height: 100%; border: 1px solid var(--gold); }
+.wedding-inset { position: absolute; width: 30%; aspect-ratio: 1; left: -34px; bottom: -20px; border: 6px solid var(--forest); }
+
+.reviews-section { position: relative; isolation: isolate; min-height: calc(82svh - var(--header-h)); display: flex; align-items: center; overflow: hidden; color: var(--on-dark); background: var(--forest-deep); }
+.reviews-backdrop { position: absolute; inset: 0; z-index: -2; }
+.reviews-backdrop::after { content: ''; position: absolute; inset: 0; background: rgba(14, 28, 20, .78); }
+.reviews-content { position: relative; }
+.reviews-content .split-heading > p { color: #e1ded4; }
+.review-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.review-card { background: var(--paper); color: var(--ink); padding: clamp(22px, 3vw, 36px); display: flex; flex-direction: column; justify-content: space-between; min-height: 260px; }
+.review-card blockquote { font-size: 16px; line-height: 1.75; }
+.review-card figcaption { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 20px; display: flex; justify-content: space-between; gap: 16px; font-size: 13px; }
+.review-card figcaption span { color: var(--muted); white-space: nowrap; }
+
+.booking-section { background: var(--gold); color: var(--forest-deep); min-height: calc(100svh - var(--footer-actual) - var(--section-gap)); display: flex; align-items: center; }
+.booking-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(28px, 4vw, 64px); align-items: stretch; }
+.booking-intro { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.booking-intro h2 { font-size: var(--h2); }
+.booking-intro > div > p { margin-top: 14px; max-width: 38em; }
+.booking-intro address { display: flex; flex-direction: column; gap: 5px; font-style: normal; font-size: 14px; }
+.booking-intro address a { width: fit-content; text-decoration: underline; text-underline-offset: 4px; }
+.booking-photo { flex: 1; min-height: 120px; max-height: 200px; border: 1px solid var(--forest); }
+.booking-form { background: var(--paper); padding: clamp(20px, 3vw, 34px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center; gap: 12px 16px; }
+.field { min-width: 0; }
+.field label { display: block; margin-bottom: 5px; font-size: 14px; font-weight: 500; }
+.field input, .field select, .field textarea {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 10px 12px;
+}
+.field textarea { resize: vertical; min-height: 66px; max-height: 140px; }
+.field-notes { grid-column: 1 / -1; }
+.form-error { grid-column: 1 / -1; color: #8d2e26; font-size: 14px; }
+.booking-submit { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; margin-top: 4px; }
+.booking-submit p { max-width: 38em; color: var(--muted); font-size: 13px; }
+.booking-submit .button { flex: 0 0 auto; }
+
+.site-footer { background: var(--forest-deep); color: var(--on-dark); padding: 18px var(--gutter) 14px; }
+.footer-main { display: flex; align-items: center; gap: 28px; padding-bottom: 12px; }
+.footer-brand { font-size: 22px; letter-spacing: .08em; }
+.footer-main nav { display: flex; gap: 24px; margin-left: auto; }
+.footer-main nav a { position: relative; padding-block: 8px; font-size: 14px; }
+.footer-main > a:last-child { font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.footer-base { border-top: 1px solid #f7f1e526; padding-top: 12px; display: flex; justify-content: space-between; gap: 24px; color: #d1cfc5; font-size: 12px; }
+
+.not-found { min-height: 100svh; padding: var(--gutter); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; text-align: center; background: var(--forest); color: var(--on-dark); }
+.not-found h1 { font-size: var(--h1); max-width: 12em; }
+
+@media (min-width: 1700px) {
+  :root { --gutter: 64px; }
+  .villa-showcase { min-height: 500px; }
+  .villa-visual { min-height: 500px; }
+}
+
+@media (max-width: 1180px) {
+  :root { --header-h: 76px; }
+  .header-main { gap: 18px; }
+  .header-logo img { width: 110px; height: 56px; }
+  .desktop-nav { gap: 15px; }
+  .desktop-nav a { font-size: 13px; }
+  .header-reserve { padding-inline: 16px; }
+  .villa-showcase { grid-template-columns: 160px minmax(0, 1fr) 280px; }
+  .villa-details { padding: 22px; }
+  .booking-submit { align-items: flex-start; flex-direction: column; gap: 10px; }
+}
+
+@media (max-width: 1023px) {
+  :root { --header-h: 74px; }
+  .desktop-nav { display: none; }
+  .header-reserve { margin-left: auto; }
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 90px;
+    min-height: 46px;
+    border: 0;
+    background: transparent;
+    color: var(--on-dark);
+    font-size: 16px;
+  }
+  .menu-mark { display: flex; flex-direction: column; gap: 5px; width: 22px; }
+  .menu-mark i { display: block; width: 100%; height: 1px; background: currentColor; }
+  .mobile-nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; padding: 5px var(--gutter) 20px; background: var(--bronze); }
+  .mobile-nav[hidden] { display: none; }
+  .mobile-nav a { min-height: 48px; display: flex; align-items: center; justify-content: center; text-align: center; border: 1px solid #f7f1e545; padding: 10px; }
+  .fit-section { min-height: auto; }
+  .resort-layout, .dining-layout, .wedding-layout, .booking-layout { gap: 28px; }
+  .resort-collage { min-height: 360px; }
+  .villa-showcase { grid-template-columns: 150px minmax(0, 1fr); }
+  .villa-details { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; align-items: start; }
+  .villa-details > p { margin-top: 0; }
+  .villa-details dl { margin: 0; }
+  .villa-details .text-link { align-self: end; }
+  .experience-shell { grid-template-columns: .65fr 1.35fr; gap: 24px; }
+  .experience-item p { font-size: 13px; }
+  .booking-section { min-height: calc(100svh - var(--footer-actual) - var(--section-gap)); }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-h: 70px;
+    --gutter: 18px;
+    --section-pad: 34px;
+    --h1: clamp(46px, 14vw, 64px);
+    --h2: clamp(31px, 8vw, 38px);
+    --h3: 23px;
+    --body: 16px;
+  }
+  .header-main { gap: 10px; }
+  .header-logo img { width: 102px; height: 52px; }
+  .header-reserve { min-height: 42px; padding: 8px 14px; font-size: 14px; }
+  .menu-toggle { min-width: 48px; min-height: 44px; padding: 0; }
+  .menu-toggle > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .mobile-nav { grid-template-columns: repeat(2, 1fr); }
+  .hero { min-height: 520px; }
+  .hero-media img { object-position: 64% center; }
+  .hero-shade { background: linear-gradient(90deg, rgba(15, 28, 20, .8), rgba(15, 28, 20, .26)); }
+  .hero-content { justify-content: flex-end; padding-bottom: 148px; }
+  .hero-content > p { font-size: 16px; max-width: 31em; margin-top: 18px; }
+  .hero-actions { margin-top: 20px; }
+  .hero-facts { grid-template-columns: 1fr auto; bottom: 22px; row-gap: 5px; }
+  .hero-facts li:nth-child(2) { text-align: right; }
+  .hero-facts li:last-child { grid-column: 1 / -1; text-align: left; }
+  .split-heading { grid-template-columns: 1fr; gap: 12px; margin-bottom: 24px; }
+  .split-heading > p { max-width: 38em; }
+  .resort-layout, .dining-layout, .wedding-layout, .booking-layout { grid-template-columns: 1fr; }
+  .resort-collage { min-height: 360px; margin-right: 12px; }
+  .resort-inset { width: 34%; right: -12px; bottom: -14px; border-width: 4px; }
+  .resort-notes article { padding: 14px 0; }
+  .villa-showcase { grid-template-columns: 1fr; min-height: 0; }
+  .villa-tabs { flex-direction: row; overflow-x: auto; padding: 5px; scroll-snap-type: inline mandatory; }
+  .villa-tabs button { flex: 0 0 auto; min-height: 46px; border-bottom: 0; border-right: 1px solid #f7f1e52b; white-space: nowrap; scroll-snap-align: start; }
+  .villa-tabs button:hover { padding-left: 16px; }
+  .villa-visual { min-height: 300px; }
+  .villa-details { grid-column: auto; display: flex; padding: 24px; }
+  .villa-details > p { margin-top: 12px; }
+  .villa-details dl { margin-block: 14px; }
+  .retreat-card { flex-basis: min(82vw, 340px); }
+  .retreat-copy h3, .retreat-copy p { min-height: 0; }
+  .retreat-copy p { margin-bottom: 10px; }
+  .experience-shell { grid-template-columns: 1fr; }
+  .experience-intro-photo { display: none; }
+  .experience-intro h2 { margin-bottom: 12px; }
+  .experience-photo { height: 150px; }
+  .experience-item > div:last-child { padding: 12px; }
+  .experience-item h3 { font-size: 18px; }
+  .experience-item p { font-size: 13px; line-height: 1.5; }
+  .dining-main-photo { min-height: 280px; }
+  .dining-pair { min-height: 160px; }
+  .wedding-copy .button { margin-top: 22px; }
+  .wedding-collage { min-height: 350px; margin-left: 18px; }
+  .wedding-inset { width: 36%; left: -18px; bottom: -12px; border-width: 4px; }
+  .reviews-section { min-height: auto; }
+  .review-grid { display: flex; overflow-x: auto; scroll-snap-type: inline mandatory; overscroll-behavior-inline: contain; }
+  .review-card { flex: 0 0 min(84vw, 360px); scroll-snap-align: start; min-height: 290px; }
+  .booking-photo { display: none; }
+  .booking-intro { gap: 18px; }
+  .booking-form { padding: 20px; gap: 10px; }
+  .booking-submit { align-items: stretch; }
+  .booking-submit .button { width: 100%; }
+  .footer-main { flex-wrap: wrap; gap: 12px 24px; }
+  .footer-main nav { order: 3; width: 100%; margin-left: 0; justify-content: space-between; gap: 12px; }
+  .footer-main > a:last-child { margin-left: auto; }
+  .footer-base { flex-direction: column; gap: 5px; }
+}
+
+@media (max-width: 420px) {
+  .header-reserve { display: none; }
+  .menu-toggle { margin-left: auto; }
+  .hero-actions { width: 100%; }
+  .hero-actions .button { flex: 1; padding-inline: 12px; font-size: 13px; }
+  .hero-facts { font-size: 12px; }
+  .experience-mosaic { grid-template-columns: 1fr; }
+  .experience-item { display: grid; grid-template-columns: 42% 58%; }
+  .experience-photo { height: 100%; min-height: 150px; }
+  .experience-item:nth-child(n) { border-radius: 0; }
+  .booking-form { grid-template-columns: 1fr; }
+  .field-notes, .form-error, .booking-submit { grid-column: auto; }
+  .field input, .field select { min-height: 44px; }
+  .footer-main > a:last-child { font-size: 12px; }
+}
+
+@media (min-width: 1024px) and (max-height: 780px) {
+  :root { --section-pad: 26px; --h2: 38px; }
+  .split-heading { margin-bottom: 22px; }
+  .resort-collage { min-height: 350px; }
+  .resort-notes article { padding-block: 11px; }
+  .villa-showcase, .villa-visual { min-height: 390px; }
+  .retreat-photo { height: 205px; }
+  .retreat-copy { padding: 16px; }
+  .retreat-copy h3 { font-size: 19px; }
+  .retreat-copy p { font-size: 14px; }
+  .experience-photo { height: 150px; }
+  .dining-layout, .dining-main-photo { min-height: 380px; }
+  .wedding-collage { min-height: 390px; }
+  .review-card { min-height: 230px; }
+  .booking-intro { gap: 14px; }
+  .booking-form { padding: 22px; gap: 8px 14px; }
+  .booking-photo { max-height: 145px; }
+}
+
+main { scroll-margin-top: var(--header-h); }
+
+@media (min-width: 768px) {
+  .site-footer { padding-top: 12px; padding-bottom: 10px; }
+  .footer-main { padding-bottom: 10px; }
+  .footer-base { padding-top: 10px; }
+}
+
+@media (min-width: 1024px) and (max-height: 780px) {
+  .dining-layout { height: 390px; min-height: 0; }
+  .dining-main-photo { height: 390px; min-height: 0; }
+  .dining-details { min-height: 0; padding: 20px; }
+  .dining-details article { padding-bottom: 10px; margin-bottom: 10px; }
+  .dining-pair, .dining-pair > div { min-height: 110px; }
+}
+
+@media (max-width: 767px) {
+  .resort-collage { min-height: 300px; }
+  .resort-notes article { padding-block: 10px; }
+  .resort-notes p { font-size: 15px; }
+  .villa-visual { min-height: 270px; }
+  .villa-details { padding: 20px; }
+  .villa-details dl > div { padding-block: 8px; }
+  .retreat-photo { height: 190px; }
+  .experience-photo { min-height: 135px; }
+  .dining-main-photo { min-height: 220px; height: 220px; }
+  .wedding-collage { min-height: 315px; }
+  .site-footer { padding-top: 14px; padding-bottom: 12px; }
+  .footer-main { gap: 8px 20px; }
+  .footer-main nav a { padding-block: 4px; font-size: 13px; }
+  .footer-base { padding-top: 10px; }
+  .footer-base > span:last-child { display: none; }
+}
+
+@media (max-width: 420px) {
+  .section-shell { padding-block: 28px; }
+  .split-heading { margin-bottom: 20px; }
+  .booking-layout { gap: 16px; }
+  .booking-intro { gap: 12px; }
+  .booking-intro > div > p { display: none; }
+  .booking-form { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 16px; gap: 8px; }
+  .field-notes, .form-error, .booking-submit { grid-column: 1 / -1; }
+  .field input, .field select { min-height: 44px; padding-inline: 9px; }
+  .field textarea { min-height: 52px; max-height: 90px; }
+  .booking-submit { gap: 8px; }
+  .booking-submit p { font-size: 12px; }
+}
+
+@media (max-width: 350px) {
+  .booking-form { grid-template-columns: 1fr; }
+  .field-notes, .form-error, .booking-submit { grid-column: auto; }
+}
+
+html { scroll-padding-top: 0; }
+.section { scroll-margin-top: var(--header-h); }
+
+@media (max-width: 767px) {
+  .footer-main { flex-wrap: nowrap; }
+  .footer-main > a:last-child { display: none; }
+  .footer-brand { font-size: 18px; }
+  .footer-main nav { order: initial; width: auto; margin-left: auto; gap: 12px; }
+}
+
+@media (max-width: 420px) {
+  .resort-collage { min-height: 240px; }
+  .resort-notes article { padding-block: 8px; }
+  .resort-notes .text-link { margin-top: 10px; }
+  #villas .split-heading > p, #dining .split-heading > p { display: none; }
+  .villa-visual { min-height: 230px; }
+  .villa-details { padding: 18px; }
+  .villa-details h3 { font-size: 21px; }
+  .villa-details > p { margin-top: 10px; font-size: 14px; }
+  .villa-details dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-block: 12px; }
+  .villa-details dl > div { display: block; padding: 8px 5px; }
+  .villa-details dt { font-size: 12px; }
+  .villa-details dd { margin-top: 5px; text-align: left; font-size: 12px; }
+  #experiences .section-shell { padding-block: 24px; }
+  #experiences .experience-shell { gap: 16px; }
+  .dining-main-photo { height: 180px; min-height: 180px; }
+  .dining-details { padding: 18px; }
+  .dining-details article { padding-bottom: 8px; margin-bottom: 8px; }
+  .dining-pair, .dining-pair > div { min-height: 120px; }
+}
+
+@media (max-width: 350px) {
+  .footer-main { flex-wrap: wrap; }
+  .footer-main nav { width: 100%; margin-left: 0; justify-content: space-between; }
+}
+
+@media (max-width: 420px) {
+  #resort .section-shell { padding-block: 20px; }
+  #resort .resort-layout { gap: 16px; }
+  #resort .resort-collage { height: 205px; min-height: 0; }
+  #resort .resort-notes article { padding-block: 6px; }
+  #experiences .section-shell { padding-block: 20px; }
+  #booking .section-shell { padding-block: 20px; }
+  #booking .booking-layout { gap: 12px; }
+  .footer-main { gap: 10px; }
+  .footer-brand { font-size: 16px; letter-spacing: .05em; white-space: nowrap; }
+  .footer-main nav { gap: 6px; }
+}
+
+.mobile-nav a.is-active { background: var(--olive); }
+.rail-controls button:disabled { opacity: .4; cursor: not-allowed; }
+.rail-controls button:disabled:hover { background: transparent; color: var(--on-dark); }
+
+:root {
+  --h1: clamp(54px, 6.8vw, 98px);
+  --h2: clamp(38px, 3.9vw, 54px);
+  --h3: clamp(24px, 2.2vw, 30px);
+  --body: clamp(18px, 1.35vw, 20px);
+  --small: 16px;
+}
+
+button, input, select, textarea { font-size: 18px; }
+.desktop-nav a, .header-reserve { font-size: 17px; }
+.menu-toggle { font-size: 18px; }
+.hero-content > p { font-size: 20px; }
+.button, .text-link { font-size: 17px; }
+.resort-notes h3, .dining-details h3 { font-size: 24px; }
+.resort-notes p, .villa-details > p { font-size: 18px; }
+.villa-tabs button { font-size: 17px; }
+.villa-details dl > div { font-size: 16px; }
+.rail-controls button { font-size: 16px; }
+.retreat-copy h3 { font-size: 24px; }
+.retreat-copy p { font-size: 17px; }
+.experience-item h3 { font-size: 22px; }
+.experience-item p { font-size: 16px; }
+.dining-details p { font-size: 17px; }
+.review-card blockquote { font-size: 18px; }
+.review-card figcaption { font-size: 15px; }
+.booking-intro address, .field label, .form-error { font-size: 16px; }
+.booking-submit p { font-size: 15px; }
+.footer-brand { font-size: 24px; }
+.footer-main nav a, .footer-main > a:last-child { font-size: 16px; }
+.footer-base { font-size: 14px; }
+
+@media (max-width: 767px) {
+  :root {
+    --h1: clamp(50px, 15vw, 70px);
+    --h2: clamp(35px, 9vw, 42px);
+    --h3: 26px;
+    --body: 18px;
+    --small: 15px;
+  }
+  .header-reserve { font-size: 16px; }
+  .hero-content > p { font-size: 18px; }
+  .hero-actions .button { font-size: 15px; }
+  .hero-facts { font-size: 14px; }
+  .resort-notes p { font-size: 17px; }
+  .experience-item h3 { font-size: 20px; }
+  .experience-item p { font-size: 15px; }
+  .footer-main nav a { font-size: 15px; }
+  .footer-base { font-size: 14px; }
+}
+
+@media (max-width: 420px) {
+  .villa-details h3 { font-size: 23px; }
+  .villa-details > p { font-size: 16px; }
+  .villa-details dt, .villa-details dd { font-size: 14px; }
+  .booking-submit p { font-size: 14px; }
+  .footer-brand { font-size: 20px; }
+}
+
+@media (min-width: 1024px) and (max-height: 780px) {
+  #villas .section-shell { padding-block: 20px; }
+  #villas .split-heading { margin-bottom: 16px; }
+  #villas .villa-showcase, #villas .villa-visual { min-height: 360px; }
+  #villas .villa-details { padding: 20px; }
+}
+
+@media (min-width: 1024px) and (min-height: 781px) {
+  .dining-details { padding: 28px; }
+}
+
+@media (max-width: 420px) {
+  .hero-actions { width: 100%; flex-direction: column; }
+  .hero-actions .button { width: 100%; flex: auto; }
+  #resort .section-shell { padding-block: 14px; }
+  #resort .resort-collage { height: 150px; }
+  #resort .resort-notes article { padding-block: 4px; }
+  #villas .villa-visual { height: 190px; min-height: 0; }
+  #experiences .experience-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #experiences .experience-item { display: block; }
+  #experiences .experience-photo { height: 100px; min-height: 100px; }
+  #experiences .experience-item p { font-size: 14px; }
+  #experiences .experience-item > div:last-child { padding: 10px; }
+  #weddings .wedding-collage { min-height: 250px; }
+  #booking .section-shell { padding-block: 13px; }
+  #booking .booking-layout { gap: 8px; }
+  #booking .booking-intro { gap: 8px; }
+  #booking .booking-form { padding: 12px; gap: 6px; }
+  #booking .field label { margin-bottom: 3px; }
+  #booking .field textarea { padding-block: 6px; }
+  #booking .booking-submit { gap: 5px; }
+}
+
+.resort-note-list { display: contents; }
+
+@media (min-width: 1024px) and (max-height: 750px) and (max-width: 1320px) {
+  #resort .resort-collage { height: 440px; min-height: 0; }
+}
+
+@media (min-width: 1024px) and (max-height: 780px) {
+  #resort .resort-notes article { padding-block: 8px; }
+}
+
+@media (max-width: 420px) {
+  #resort .section-shell { padding-block: 11px; }
+}
+
+@media (max-width: 380px) {
+  .footer-main { flex-wrap: wrap; }
+  .footer-main nav { width: 100%; margin-left: 0; justify-content: space-between; }
+}
+
+@media (max-width: 375px) {
+  #resort .resort-collage { height: clamp(185px, calc(100svh - 502px), 340px); }
+  #resort .resort-note-list {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    gap: 5px;
+    overflow-x: auto;
+    scroll-snap-type: inline mandatory;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--olive) transparent;
+  }
+  #resort .resort-note-list article {
+    flex: 0 0 100%;
+    min-width: 0;
+    padding: 8px 4px;
+    scroll-snap-align: start;
+  }
+  #resort .resort-notes { min-width: 0; gap: 8px; }
+  #resort .resort-notes .text-link { margin-top: 0; }
+}
+
+@media (max-width: 325px) {
+  #resort .resort-collage { height: clamp(160px, calc(100svh - 556px), 240px); }
+}
+
+@media (min-width: 1024px) {
+  #resort .resort-collage { height: clamp(340px, 48svh, 400px); min-height: 0; }
+  #resort .resort-inset { width: 24%; }
+}
+
+@media (min-width: 1024px) and (max-width: 1320px) and (max-height: 750px) {
+  #resort .resort-collage { height: 370px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+@media print {
+  .site-header, .hero-actions, .rail-controls { display: none; }
+  .hero { height: 70vh; }
+  .section { break-inside: avoid; }
+}

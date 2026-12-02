@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.vercel/
+.qa/
+.asset-review/
+.source-cache/
+bagusjati-ui-ux-audit.html
+asset-contact-sheet*.jpg
+farm-review.jpg
+__pycache__/
+*.log
+.env*

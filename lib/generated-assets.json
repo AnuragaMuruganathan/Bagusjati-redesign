@@ -1,0 +1,360 @@
+{
+  "hero": {
+    "base": "/images/hero-786fa7ae",
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      768,
+      1280,
+      1600
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "source": "https://bagusjati.com/storage/2024/08/bjslide.jpg"
+  },
+  "resort-main": {
+    "base": "/images/resort-main-37abb714",
+    "width": 1600,
+    "height": 1050,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "source": "https://bagusjati.com/storage/2024/08/Balinese-Compound-2-scaled.jpg"
+  },
+  "resort-aerial": {
+    "base": "/images/resort-aerial-e36c85a7",
+    "width": 1496,
+    "height": 1125,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "source": "https://bagusjati.com/storage/2024/08/1-10.jpg"
+  },
+  "royal-pool": {
+    "base": "/images/royal-pool-3d9676fb",
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "source": "https://bagusjati.com/storage/2024/06/3-9.jpg"
+  },
+  "pool-villa": {
+    "base": "/images/pool-villa-98c28178",
+    "width": 1200,
+    "height": 800,
+    "widths": [
+      480,
+      800
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "source": "https://bagusjati.com/storage/2019/10/pool-villa-03.jpg"
+  },
+  "deluxe-villa": {
+    "base": "/images/deluxe-villa-715a3750",
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "source": "https://bagusjati.com/storage/2024/06/6-6.jpg"
+  },
+  "superior-chalet": {
+    "base": "/images/superior-chalet-e053c296",
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "source": "https://bagusjati.com/storage/2024/06/5-5.jpg"
+  },
+  "superior-villa": {
+    "base": "/images/superior-villa-9758a002",
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "source": "https://bagusjati.com/storage/2024/06/4-6.jpg"
+  },
+  "balinese-sejati": {
+    "base": "/images/balinese-sejati-8411a97d",
+    "width": 1600,
+    "height": 1066,
+    "widths": [
+      480,
+      800
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "source": "https://bagusjati.com/storage/2024/08/newstart1.jpg"
+  },
+  "rejuvenation": {
+    "base": "/images/rejuvenation-7e5bc3db",
+    "width": 1600,
+    "height": 1066,
+    "widths": [
+      480,
+      800
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "source": "https://bagusjati.com/storage/2024/08/7rejuvination.jpg"
+  },
+  "yoga-ayurveda": {
+    "base": "/images/yoga-ayurveda-19c65e64",
+    "width": 1600,
+    "height": 1061,
+    "widths": [
+      480,
+      800
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "source": "https://bagusjati.com/storage/2024/08/bagus-jati-yoga-3-12.jpg"
+  },
+  "spiritual-healing": {
+    "base": "/images/spiritual-healing-9e0c242e",
+    "width": 1600,
+    "height": 1066,
+    "widths": [
+      480,
+      800
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "source": "https://bagusjati.com/storage/2024/08/healing3.jpg"
+  },
+  "detox": {
+    "base": "/images/detox-5505c1f7",
+    "width": 1600,
+    "height": 1066,
+    "widths": [
+      480,
+      800
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "source": "https://bagusjati.com/storage/2024/08/detox1.jpg"
+  },
+  "couple-wellness": {
+    "base": "/images/couple-wellness-ed8e0094",
+    "width": 1600,
+    "height": 1066,
+    "widths": [
+      480,
+      800
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "source": "https://bagusjati.com/storage/2024/08/wellness3.jpg"
+  },
+  "yoga-class": {
+    "base": "/images/yoga-class-b9c59da7",
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      480,
+      800
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "source": "https://bagusjati.com/storage/2024/08/8yogaclass.jpg"
+  },
+  "spa-ritual": {
+    "base": "/images/spa-ritual-8b610ea1",
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      480,
+      800
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "source": "https://bagusjati.com/storage/2024/08/70-1.jpg"
+  },
+  "cooking-class": {
+    "base": "/images/cooking-class-dd8b8482",
+    "width": 1600,
+    "height": 1068,
+    "widths": [
+      480,
+      800
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "source": "https://bagusjati.com/storage/2024/08/4optionalactivities.jpg"
+  },
+  "organic-farm": {
+    "base": "/images/organic-farm-290e115e",
+    "width": 1600,
+    "height": 1066,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "source": "https://bagusjati.com/storage/2026/10/farm2.jpg"
+  },
+  "farm-greens": {
+    "base": "/images/farm-greens-18f9e60d",
+    "width": 1600,
+    "height": 1066,
+    "widths": [
+      480,
+      800
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "source": "https://bagusjati.com/storage/2026/10/farm1.jpg"
+  },
+  "surya-restaurant": {
+    "base": "/images/surya-restaurant-0f74ae3a",
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "source": "https://bagusjati.com/storage/2024/08/Surya-Restaurant-Interior-8-scaled.jpg"
+  },
+  "garden-dining": {
+    "base": "/images/garden-dining-485c473c",
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      480,
+      800
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "source": "https://bagusjati.com/storage/2024/08/dining.jpg"
+  },
+  "floating-brunch": {
+    "base": "/images/floating-brunch-347852d5",
+    "width": 1300,
+    "height": 650,
+    "widths": [
+      480,
+      800
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "source": "https://bagusjati.com/storage/2024/08/87-1300x650.jpg"
+  },
+  "wedding": {
+    "base": "/images/wedding-a6bbdf50",
+    "width": 1600,
+    "height": 1068,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "source": "https://bagusjati.com/storage/2024/08/wedding-04.jpg"
+  },
+  "garden-event": {
+    "base": "/images/garden-event-11242d06",
+    "width": 1600,
+    "height": 1068,
+    "widths": [
+      480,
+      800
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "source": "https://bagusjati.com/storage/2024/08/Event-Setup-Decoration-Open-Garden-1.jpg"
+  },
+  "logo": {
+    "base": "/images/logo-fd6bba8d",
+    "width": 242,
+    "height": 123,
+    "widths": [
+      242
+    ],
+    "formats": [
+      "webp"
+    ],
+    "source": "https://bagusjati.com/storage/2024/06/logobjnew.png"
+  }
+}
